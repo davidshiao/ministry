@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>重大個資外洩事件案例分析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .slide-content {
+            display: none;
+        }
+        .slide-content.active {
+            display: block;
+        }
+        .tab.active {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-bar-fill {
+            transition: width 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col" style="height: 80vh;">
+        <!-- Header -->
+        <header class="bg-gray-800 text-white p-4 shadow-md text-center">
+            <h1 class="text-2xl font-bold">重大個資外洩事件案例分析</h1>
+            <p class="text-sm text-gray-300">行政調查及裁處經驗分享</p>
+        </header>
+
+        <!-- Tabs for Case Selection -->
+        <div id="tabs" class="flex border-b border-gray-200 bg-gray-50">
+            <button class="tab flex-1 py-3 px-4 text-center text-sm font-medium text-gray-600 border-b-4 border-transparent hover:bg-gray-200 transition-colors duration-200" data-case="rakuten">樂天信用卡</button>
+            <button class="tab flex-1 py-3 px-4 text-center text-sm font-medium text-gray-600 border-b-4 border-transparent hover:bg-gray-200 transition-colors duration-200" data-case="taishin">台新銀行</button>
+            <button class="tab flex-1 py-3 px-4 text-center text-sm font-medium text-gray-600 border-b-4 border-transparent hover:bg-gray-200 transition-colors duration-200" data-case="southeast">東南旅行社</button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="presentation-container" class="flex-grow p-6 md:p-8 overflow-y-auto bg-gray-50/50 relative">
+            <!-- Slides will be injected here by JS -->
+        </main>
+
+        <!-- Footer with Navigation and Progress -->
+        <footer class="bg-white border-t border-gray-200 p-4 flex items-center justify-between">
+            <div class="w-1/4">
+                <span id="slide-counter" class="text-sm font-medium text-gray-500"></span>
+            </div>
+            <div class="w-1/2 flex justify-center items-center space-x-4">
+                <button id="prev-btn" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button id="next-btn" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="w-1/4">
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-blue-500 h-2.5 rounded-full progress-bar-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+<script>
+    // --- DATA STORE ---
+    const presentationData = {
+        rakuten: {
+            title: "樂天信用卡",
+            slides: [
+                {
+                    title: "雙重事件概述",
+                    type: "intro",
+                    points: [
+                        { icon: 'zap', text: '<b>事件一：駭客入侵 (112.2)</b><br>駭客入侵內部伺服器植入勒索軟體，加密檔案並抹除活動紀錄。', color: 'red' },
+                        { icon: 'user-x', text: '<b>事件二：離職員工竊取 (113.2)</b><br>離職員工透過電子郵件寄出含有客戶個資的大型檔案。', color: 'orange' }
+                    ]
+                },
+                {
+                    title: "資安管理缺失與影響",
+                    type: "grid",
+                    items: [
+                        { title: "駭客入侵缺失", content: "未建立日誌異機存放、防火牆韌體未及時更新、高權限帳號控管不實、未監控防毒軟體告警。", icon: "shield-off" },
+                        { title: "員工竊取缺失", content: "未依職務設定存取權限、資料外洩防禦系統(DLP)有邏輯缺陷、未確實執行郵件查核。", icon: "eye-off" },
+                        { title: "影響範圍", content: "駭客事件影響約 <b>61.3萬筆</b> 一般個資。員工竊取事件影響約 <b>27萬筆</b> 個資，包含 <b>55筆</b> 有效卡號。", icon: "users" },
+                        { title: "核心系統狀態", content: "兩起事件均未影響核心發卡暨授權系統，客戶交易安全未受直接威脅。", icon: "check-circle" }
+                    ]
+                },
+                {
+                    title: "行政調查與改善措施",
+                    type: "timeline",
+                    items: [
+                        { step: "通報", description: "兩事件皆依規向金管會通報重大偶發事件及個資侵害事故。" },
+                        { step: "改善", description: "汰換防火牆、導入SOC監控、強化帳號權限管理、更換DLP系統、啟用多因子驗證等。" },
+                        { step: "外部評估", description: "改善措施經外部專業機構評估，皆認為有效。" }
+                    ]
+                },
+                {
+                    title: "裁處結果",
+                    type: "result",
+                    fine: "新臺幣 250 萬元",
+                    reason: "認定兩事件具關聯性，因改善措施延遲導致員工竊取事件發生。違反銀行法及個資法，從重依銀行法裁處。",
+                    requirements: [
+                        "全面檢討修正作業程序並提報董事會",
+                        "加強員工個資保護及資安教育訓練",
+                        "檢討當責人員及主管責任"
+                    ]
+                }
+            ]
+        },
+        taishin: {
+            title: "台新銀行",
+            slides: [
+                {
+                    title: "雙重事件概述",
+                    type: "intro",
+                    points: [
+                        { icon: 'mail', text: '<b>事件一：催收信函地址異常 (113.8)</b><br>因系統變更，導致部分催收信函地址錯置，誤寄給其他客戶。', color: 'orange' },
+                        { icon: 'credit-card', text: '<b>事件二：信用卡帳單資料錯置 (113.11)</b><br>委外廠商印表機異常，造成帳單正反面客戶資料不一致。', color: 'red' }
+                    ]
+                },
+                {
+                    title: "根本原因與影響",
+                    type: "grid",
+                    items: [
+                        { title: "催收信函根因", content: "新系統上線，地址欄位變更，但下游的「催收系統」未同步調整；行動銀行地址變更功能寫入規則設計錯誤。", icon: "git-pull-request" },
+                        { title: "帳單錯置根因", content: "委外廠商印表機感測器異常，且廠商人員未依SOP確實抽檢，即重啟列印作業。", icon: "printer" },
+                        { title: "影響範圍", content: "催收信函誤寄 <b>1,586件</b> (影響1,089人)；信用卡帳單錯置 <b>179張</b> (影響358位客戶)。", icon: "alert-triangle" },
+                        { title: "缺失性質", content: "兩事件皆凸顯了在系統變更管理、使用者驗收測試(UAT)及委外廠商監督方面的內部控制缺失。", icon: "clipboard-list" }
+                    ]
+                },
+                {
+                    title: "行政調查與改善措施",
+                    type: "timeline",
+                    items: [
+                        { step: "通報", description: "兩事件皆依規向金管會通報重大偶發事件及個資侵害事故，並通知受影響客戶。" },
+                        { step: "系統修正", description: "修正地址異常問題，建置信函地址自動比對功能；修訂系統開發管理要點，強化變更測試流程。" },
+                        { step: "廠商管理", description: "要求委外廠商強化作業流程，並評估依約求償。該行亦強化對委外廠商的管理機制。" }
+                    ]
+                },
+                {
+                    title: "裁處結果",
+                    type: "result",
+                    fine: "新臺幣 600 萬元",
+                    reason: "未完善建立資訊系統異動之測試檢覈機制，且未有效督導委外機構。違反銀行法及個資法，從重依銀行法裁處。",
+                    requirements: [
+                        "全面檢視系統變更時的跨系統資訊傳輸正確性",
+                        "改善措施應經外部獨立第三方查核並提報董事會",
+                        "依問責制度檢討當責人員及主管責任"
+                    ]
+                }
+            ]
+        },
+        southeast: {
+            title: "東南旅行社",
+            slides: [
+                {
+                    title: "事件概述：GraphQL 漏洞攻擊",
+                    type: "intro",
+                    points: [
+                        { icon: 'phone-incoming', text: '<b>詐騙事件觸發 (113.10)</b><br>民眾向業者反映接獲詐騙電話，業者展開調查並通報主管機關交通部觀光署。', color: 'blue' },
+                        { icon: 'shield-off', text: '<b>漏洞攻擊確認</b><br>經數位鑑識，確認為系統的 GraphQL 函數存在漏洞，攻擊者可透過修改顧客編號(CustNO)參數，輕易竊取大量消費者個資。', color: 'red' }
+                    ]
+                },
+                {
+                    title: "資安管理缺失與嚴重後果",
+                    type: "grid",
+                    items: [
+                        { title: "技術面缺失", content: "GraphQL 函數缺乏足夠的身分驗證與授權機制，資料庫以「明碼」形式儲存客戶個資。", icon: "code" },
+                        { title: "管理面缺失", content: "未有大量或異常存取監控與告警機制、未完整保存系統日誌(Log)、未落實個資盤點及風險評估。", icon: "archive" },
+                        { title: "外洩規模", content: "最終鑑識結果確認外洩個資約 <b>18.1萬筆</b>，包含姓名、聯絡方式、訂購資訊。", icon: "database" },
+                        { title: "民眾財損", content: "事件引發 <b>52件</b> 詐騙案，造成民眾財產損失近 <b>新臺幣 880 萬元</b>。", icon: "dollar-sign" }
+                    ]
+                },
+                {
+                    title: "行政調查與應變措施",
+                    type: "timeline",
+                    items: [
+                        { step: "跨部會調查", description: "觀光署偕同數位發展部、國家資通安全研究院及警政署共同進行實地行政調查。" },
+                        { step: "業者應變", description: "立即阻斷攻擊來源IP、委託資安公司數位鑑識、向主管機關及警方通報、官網加註防詐騙警語。" },
+                        { step: "複檢改正", description: "業者於限期內完成漏洞修補、強化資料加密、增加異常存取告警機制，並取得ISO 27001認證。" }
+                    ]
+                },
+                {
+                    title: "裁處結果",
+                    type: "result",
+                    fine: "新臺幣 100 萬元",
+                    reason: "業者資本額達2.5億，應有足夠資源維護個資安全而未善盡責任，且造成民眾重大財損。依個資法裁處。",
+                    requirements: [
+                        "修補 GetMemberData 漏洞",
+                        "強化加密機制",
+                        "增加API/GraphQL異常存取Dashboard及告警機制"
+                    ]
+                }
+            ]
+        }
+    };
+
+    // --- APPLICATION LOGIC ---
+    let currentCase = 'rakuten';
+    let currentSlideIndex = 0;
+
+    const tabs = document.querySelectorAll('.tab');
+    const presentationContainer = document.getElementById('presentation-container');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const slideCounter = document.getElementById('slide-counter');
+    const progressBar = document.getElementById('progress-bar');
+
+    const icons = {
+        'zap': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
+        'user-x': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" y1="8" x2="22" y2="13"></line><line x1="17" y1="13" x2="22" y2="8"></line></svg>',
+        'shield-off': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M19.69 14a6.9 6.9 0 0 0 .31-2V5l-8-3-3.16 1.18"></path><path d="M4.73 4.73 4 5v7c0 6 8 10 8 10a20.29 20.29 0 0 0 5.62-4.38"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>',
+        'eye-off': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>',
+        'users': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+        'check-circle': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+        'mail': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>',
+        'credit-card': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
+        'git-pull-request': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" y1="9" x2="6" y2="21"></line></svg>',
+        'printer': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>',
+        'alert-triangle': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+        'clipboard-list': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>',
+        'phone-incoming': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><polyline points="16 2 16 8 22 8"></polyline><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path><polyline points="11 2 11 8 16 8"></polyline></svg>',
+        'code': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>',
+        'archive': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>',
+        'database': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>',
+        'dollar-sign': '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>'
+    };
+    
+    const colorClasses = {
+        red: 'bg-red-100 text-red-800',
+        orange: 'bg-orange-100 text-orange-800',
+        blue: 'bg-blue-100 text-blue-800'
+    };
+
+    function createSlide(slideData, index) {
+        const slideEl = document.createElement('div');
+        slideEl.className = `slide-content w-full h-full absolute top-0 left-0 p-6 md:p-8 ${index === 0 ? 'active' : ''}`;
+        slideEl.dataset.index = index;
+
+        let content = '';
+        switch (slideData.type) {
+            case 'intro':
+                content = `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">${slideData.title}</h2>
+                    <div class="space-y-4">
+                        ${slideData.points.map(p => `
+                            <div class="flex items-start p-4 rounded-lg ${colorClasses[p.color]}">
+                                <div class="flex-shrink-0 mr-4">${icons[p.icon]}</div>
+                                <p class="text-base">${p.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                break;
+            case 'grid':
+                 content = `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">${slideData.title}</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${slideData.items.map(item => `
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                <div class="flex items-center text-blue-600 mb-2">
+                                    ${icons[item.icon]}
+                                    <h3 class="ml-3 font-semibold text-lg text-gray-700">${item.title}</h3>
+                                </div>
+                                <p class="text-gray-600 text-sm">${item.content}</p>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                break;
+            case 'timeline':
+                content = `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">${slideData.title}</h2>
+                    <div class="relative border-l-2 border-blue-500 pl-6 space-y-8">
+                        ${slideData.items.map((item, i) => `
+                            <div class="relative">
+                                <div class="absolute -left-[34px] top-1 w-4 h-4 bg-blue-500 rounded-full border-2 border-white"></div>
+                                <h3 class="font-bold text-xl text-blue-700">${item.step}</h3>
+                                <p class="text-gray-600 mt-1">${item.description}</p>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                break;
+            case 'result':
+                content = `
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">${slideData.title}</h2>
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/3 text-center bg-red-100 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-red-800">核處罰鍰</h3>
+                            <p class="text-4xl font-bold text-red-600 my-4">${slideData.fine}</p>
+                            <p class="text-sm text-red-700">${slideData.reason}</p>
+                        </div>
+                        <div class="md:w-2/3 bg-gray-100 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-3">其他監理要求</h3>
+                            <ul class="space-y-2 list-disc list-inside text-gray-700">
+                                ${slideData.requirements.map(req => `<li>${req}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>`;
+                break;
+        }
+        slideEl.innerHTML = content;
+        return slideEl;
+    }
+
+    function renderSlides() {
+        const caseData = presentationData[currentCase];
+        presentationContainer.innerHTML = '';
+        const slideFragment = document.createDocumentFragment();
+        caseData.slides.forEach((slide, index) => {
+            slideFragment.appendChild(createSlide(slide, index));
+        });
+        presentationContainer.appendChild(slideFragment);
+        
+        // Make the first slide active
+        const firstSlide = presentationContainer.querySelector('.slide-content');
+        if (firstSlide) {
+            firstSlide.classList.add('active', 'fade-in');
+        }
+        updateUI();
+    }
+
+    function showSlide(index) {
+        const slides = presentationContainer.querySelectorAll('.slide-content');
+        slides.forEach(slide => {
+            slide.classList.remove('active', 'fade-in');
+        });
+        const newSlide = presentationContainer.querySelector(`.slide-content[data-index='${index}']`);
+        if (newSlide) {
+            newSlide.classList.add('active');
+            // Trigger reflow to restart animation
+            void newSlide.offsetWidth;
+            newSlide.classList.add('fade-in');
+        }
+        currentSlideIndex = index;
+        updateUI();
+    }
+
+    function updateUI() {
+        const totalSlides = presentationData[currentCase].slides.length;
+        
+        // Update slide counter
+        slideCounter.textContent = `第 ${currentSlideIndex + 1} / ${totalSlides} 頁`;
+        
+        // Update progress bar
+        const progressPercentage = ((currentSlideIndex + 1) / totalSlides) * 100;
+        progressBar.style.width = `${progressPercentage}%`;
+        
+        // Update button states
+        prevBtn.disabled = currentSlideIndex === 0;
+        nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+
+        // Update active tab
+        tabs.forEach(tab => {
+            if (tab.dataset.case === currentCase) {
+                tab.classList.add('active');
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+    }
+
+    // --- EVENT LISTENERS ---
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            currentCase = tab.dataset.case;
+            currentSlideIndex = 0;
+            renderSlides();
+        });
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentSlideIndex > 0) {
+            showSlide(currentSlideIndex - 1);
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        const totalSlides = presentationData[currentCase].slides.length;
+        if (currentSlideIndex < totalSlides - 1) {
+            showSlide(currentSlideIndex + 1);
+        }
+    });
+
+    // --- INITIALIZATION ---
+    function init() {
+        renderSlides();
+    }
+
+    init();
+</script>
+
+</body>
+</html>
